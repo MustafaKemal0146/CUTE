@@ -1,0 +1,182 @@
+# ╔═══════════════════════════════════════════════════════════════════════════════╗
+# ║                                                                               ║
+# ║   ██████╗██╗   ██╗████████╗███████╗                                          ║
+# ║  ██╔════╝██║   ██║╚══██╔══╝██╔════╝                                          ║
+# ║  ██║     ██║   ██║   ██║   █████╗                                            ║
+# ║  ██║     ██║   ██║   ██║   ██╔══╝                                            ║
+# ║  ╚██████╗╚██████╔╝   ██║   ███████╗                                          ║
+# ║   ╚═════╝ ╚═════╝    ╚═╝   ╚══════╝                                          ║
+# ║                                                                               ║
+# ║  Council-based Unified Thinking Engine                                        ║
+# ║  Multi-Agent Decision Support System using Swarm Intelligence                 ║
+# ║                                                                               ║
+# ║  Created by: Mustafa Kemal Çıngıl                                            ║
+# ║  Version: 1.0.0                                                               ║
+# ║                                                                               ║
+# ╚═══════════════════════════════════════════════════════════════════════════════╝
+
+services:
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # C.U.T.E Backend API Server
+  # ═══════════════════════════════════════════════════════════════════════════════
+  cute-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cute-api
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-4000}:4000"
+    environment:
+      - NODE_ENV=${NODE_ENV:-development}
+      - PORT=4000
+      - DATABASE_URL=postgresql://cute_user:cute_secret_2024@cute-postgres:5432/cute_db
+      - REDIS_URL=redis://cute-redis:6379
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - JWT_SECRET=${JWT_SECRET:-cute_jwt_secret_change_in_production}
+      - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-24h}
+    depends_on:
+      cute-postgres:
+        condition: service_healthy
+      cute-redis:
+        condition: service_healthy
+    networks:
+      - cute-network
+    volumes:
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # C.U.T.E Web - React + Tailwind + Framer Motion
+  # ═══════════════════════════════════════════════════════════════════════════════
+  cute-web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: cute-web
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - cute-api
+    networks:
+      - cute-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # PostgreSQL Database - Persistent Storage
+  # ═══════════════════════════════════════════════════════════════════════════════
+  cute-postgres:
+    image: postgres:16-alpine
+    container_name: cute-postgres
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      - POSTGRES_USER=cute_user
+      - POSTGRES_PASSWORD=cute_secret_2024
+      - POSTGRES_DB=cute_db
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - cute-postgres-data:/var/lib/postgresql/data
+      - ./src/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - cute-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cute_user -d cute_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # Redis - Session State & Real-time Cache
+  # ═══════════════════════════════════════════════════════════════════════════════
+  cute-redis:
+    image: redis:7-alpine
+    container_name: cute-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - cute-redis-data:/data
+    networks:
+      - cute-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # Redis Commander - Redis GUI (Development Only)
+  # ═══════════════════════════════════════════════════════════════════════════════
+  cute-redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: cute-redis-commander
+    restart: unless-stopped
+    ports:
+      - "${REDIS_COMMANDER_PORT:-8081}:8081"
+    environment:
+      - REDIS_HOSTS=local:cute-redis:6379
+    depends_on:
+      - cute-redis
+    networks:
+      - cute-network
+    profiles:
+      - dev
+
+  # ═══════════════════════════════════════════════════════════════════════════════
+  # pgAdmin - PostgreSQL GUI (Development Only)
+  # ═══════════════════════════════════════════════════════════════════════════════
+  cute-pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: cute-pgadmin
+    restart: unless-stopped
+    ports:
+      - "${PGADMIN_PORT:-8080}:80"
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@cute.local
+      - PGADMIN_DEFAULT_PASSWORD=cute_admin_2024
+      - PGADMIN_CONFIG_SERVER_MODE=False
+    volumes:
+      - cute-pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      - cute-postgres
+    networks:
+      - cute-network
+    profiles:
+      - dev
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Networks
+# ═══════════════════════════════════════════════════════════════════════════════
+networks:
+  cute-network:
+    driver: bridge
+    name: cute-network
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Volumes - Persistent Data Storage
+# ═══════════════════════════════════════════════════════════════════════════════
+volumes:
+  cute-postgres-data:
+    name: cute-postgres-data
+  cute-redis-data:
+    name: cute-redis-data
+  cute-pgadmin-data:
+    name: cute-pgadmin-data

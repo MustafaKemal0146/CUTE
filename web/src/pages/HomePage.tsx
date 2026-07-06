@@ -7,10 +7,10 @@ export function HomePage() {
   const { setView } = useUIStore();
 
   const features = [
-    { icon: '🌸', title: 'Pollination', desc: 'Agents form initial positions independently' },
-    { icon: '🐝', title: 'Buzz', desc: 'Cross-critique and challenge assumptions' },
-    { icon: '🌍', title: 'Grounding', desc: 'Fact-check with real-world data' },
-    { icon: '👑', title: 'Royal Jelly', desc: 'Synthesize final verdict' },
+    { icon: '✨', title: 'Pollination', desc: 'Ajanlar bağımsız olarak ilk görüşlerini oluşturur' },
+    { icon: '🔮', title: 'Buzz', desc: 'Çapraz eleştiri ve varsayımların sorgulanması' },
+    { icon: '🌍', title: 'Grounding', desc: 'Gerçek dünya verileri ile doğrulama' },
+    { icon: '👑', title: 'Royal Jelly', desc: 'Nihai kararın sentezlenmesi' },
   ];
 
   return (
@@ -26,10 +26,10 @@ export function HomePage() {
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          🐝
+          🔮
         </motion.div>
         <h1 className="text-4xl font-bold text-white mb-4">
-          <span className="text-honey-400">C.U.T.E</span>
+          <span className="text-hive-400">C.U.T.E</span>
         </h1>
         <p className="text-xl text-white/70 mb-2">
           Council-based Unified Thinking Engine
@@ -53,14 +53,14 @@ export function HomePage() {
           onClick={() => setView('create')}
           rightIcon={<span>→</span>}
         >
-          Start New Council
+          Yeni Konsey Başlat
         </AnimatedButton>
         <AnimatedButton
           variant="secondary"
           size="lg"
           onClick={() => setView('history')}
         >
-          View History
+          Geçmişi Görüntüle
         </AnimatedButton>
       </motion.div>
 
@@ -96,7 +96,7 @@ export function HomePage() {
         ].map((stat) => (
           <GlassCard key={stat.label} className="text-center">
             <span className="text-2xl">{stat.icon}</span>
-            <div className="text-3xl font-bold text-honey-400 mt-2">{stat.value}</div>
+            <div className="text-3xl font-bold text-hive-400 mt-2">{stat.value}</div>
             <div className="text-sm text-white/50">{stat.label}</div>
           </GlassCard>
         ))}

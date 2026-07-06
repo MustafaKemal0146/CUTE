@@ -530,7 +530,7 @@ export function CouncilCreator({ onSessionCreated }: CouncilCreatorProps) {
             <motion.div
               className={`w-10 h-10 rounded-full flex items-center justify-center font-medium ${
                 step === s
-                  ? 'bg-honey-400 text-slate-900'
+                  ? 'bg-hive-400 text-slate-900'
                   : i < ['template', 'problem', 'confirm'].indexOf(step)
                   ? 'bg-green-500 text-white'
                   : 'bg-white/10 text-white/50'
@@ -615,9 +615,9 @@ export function CouncilCreator({ onSessionCreated }: CouncilCreatorProps) {
                 </div>
               </div>
 
-              <div className="mt-6 p-4 bg-honey-400/10 rounded-xl border border-honey-400/30">
-                <div className="flex items-center gap-2 text-honey-300">
-                  <span>🐝</span>
+              <div className="mt-6 p-4 bg-hive-400/10 rounded-xl border border-hive-400/30">
+                <div className="flex items-center gap-2 text-hive-300">
+                  <span>🔮</span>
                   <span className="text-sm">
                     The council will deliberate through 4 phases: Pollination → Buzz → Grounding → Royal Jelly
                   </span>
@@ -643,7 +643,7 @@ export function CouncilCreator({ onSessionCreated }: CouncilCreatorProps) {
             variant="primary"
             onClick={handleSubmit}
             isLoading={sessionLoading}
-            rightIcon={<span>🐝</span>}
+            rightIcon={<span>🔮</span>}
           >
             Start Council Session
           </AnimatedButton>

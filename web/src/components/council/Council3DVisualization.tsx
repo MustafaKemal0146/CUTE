@@ -270,10 +270,10 @@ function CenterHub({ activePhase }: { activePhase: SwarmPhase | null }) {
                      activePhase?.includes('GROUNDING') ? '#22c55e' :
                      activePhase?.includes('ROYAL') ? '#a855f7' : '#6b7280';
 
-  const phaseEmoji = activePhase?.includes('POLLINATION') ? '🌸' :
-                     activePhase?.includes('BUZZ') ? '🐝' :
+  const phaseEmoji = activePhase?.includes('POLLINATION') ? '✨' :
+                     activePhase?.includes('BUZZ') ? '🔮' :
                      activePhase?.includes('GROUNDING') ? '🌍' :
-                     activePhase?.includes('ROYAL') ? '👑' : '🐝';
+                     activePhase?.includes('ROYAL') ? '👑' : '🔮';
 
   const phaseText = activePhase?.includes('POLLINATION') ? 'Pollination' :
                     activePhase?.includes('BUZZ') ? 'Buzz' :
@@ -372,7 +372,7 @@ function Starfield() {
   );
 }
 
-// Ambient particles (honey colored)
+// Ambient particles (hive colored)
 function AmbientParticles() {
   const particlesRef = useRef<THREE.Points>(null);
   const particleCount = 100;

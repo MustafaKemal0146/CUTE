@@ -8,8 +8,8 @@ interface PhaseIndicatorProps {
 }
 
 const phases: { id: SwarmPhase; backendId: SwarmPhase; name: string; icon: string; description: string }[] = [
-  { id: 'pollination', backendId: 'PHASE_A_POLLINATION', name: 'Pollination', icon: '🌸', description: 'Initial positions' },
-  { id: 'buzz', backendId: 'PHASE_B_BUZZ', name: 'Buzz', icon: '🐝', description: 'Cross-critique' },
+  { id: 'pollination', backendId: 'PHASE_A_POLLINATION', name: 'Pollination', icon: '✨', description: 'Initial positions' },
+  { id: 'buzz', backendId: 'PHASE_B_BUZZ', name: 'Buzz', icon: '🔮', description: 'Cross-critique' },
   { id: 'grounding', backendId: 'PHASE_C_GROUNDING', name: 'Grounding', icon: '🌍', description: 'Fact verification' },
   { id: 'royal_jelly', backendId: 'PHASE_D_ROYAL_JELLY', name: 'Royal Jelly', icon: '👑', description: 'Final synthesis' },
 ];
@@ -40,7 +40,7 @@ export function PhaseIndicator({ currentPhase, completedPhases }: PhaseIndicator
                   status === 'completed'
                     ? 'bg-green-500/20 border-2 border-green-500'
                     : status === 'active'
-                    ? 'bg-honey-400/20 border-2 border-honey-400 animate-pulse-glow'
+                    ? 'bg-hive-400/20 border-2 border-hive-400 animate-pulse-glow'
                     : 'bg-white/5 border-2 border-white/20'
                 }`}
                 animate={status === 'active' ? { scale: [1, 1.05, 1] } : {}}
@@ -50,7 +50,7 @@ export function PhaseIndicator({ currentPhase, completedPhases }: PhaseIndicator
               </motion.div>
               
               <span className={`mt-2 text-sm font-medium ${
-                status === 'active' ? 'text-honey-400' : 
+                status === 'active' ? 'text-hive-400' :
                 status === 'completed' ? 'text-green-400' : 'text-white/50'
               }`}>
                 {phase.name}

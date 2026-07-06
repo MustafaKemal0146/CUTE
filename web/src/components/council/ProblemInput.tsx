@@ -24,7 +24,7 @@ export function ProblemInput({
   const progress = Math.min((charCount / minLength) * 100, 100);
 
   return (
-    <GlassCard padding="none" className={`transition-all duration-300 ${isFocused ? 'ring-2 ring-honey-400/50' : ''}`}>
+    <GlassCard padding="none" className={`transition-all duration-300 ${isFocused ? 'ring-2 ring-hive-400/50' : ''}`}>
       <div className="p-4">
         <label className="block text-sm font-medium text-white/70 mb-2">
           Problem Statement
@@ -59,7 +59,7 @@ export function ProblemInput({
         
         <div className="mt-2 h-1 bg-white/10 rounded-full overflow-hidden">
           <motion.div
-            className={`h-full rounded-full ${isValid ? 'bg-green-400' : 'bg-honey-400'}`}
+            className={`h-full rounded-full ${isValid ? 'bg-green-400' : 'bg-hive-400'}`}
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.3 }}

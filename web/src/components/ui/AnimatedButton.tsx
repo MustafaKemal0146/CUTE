@@ -16,7 +16,7 @@ interface AnimatedButtonProps {
 }
 
 const variantClasses = {
-  primary: 'bg-gradient-to-r from-honey-500 to-honey-600 text-slate-900 hover:from-honey-400 hover:to-honey-500',
+  primary: 'bg-gradient-to-r from-hive-500 to-hive-600 text-slate-900 hover:from-hive-400 hover:to-hive-500',
   secondary: 'bg-white/10 text-white hover:bg-white/20 border border-white/20',
   ghost: 'bg-transparent text-white hover:bg-white/10',
   danger: 'bg-gradient-to-r from-red-500 to-red-600 text-white hover:from-red-400 hover:to-red-500',

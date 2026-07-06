@@ -95,7 +95,7 @@ export function TemplateSelector({ templates = [], selectedId, onSelect, isLoadi
           onClick={() => setActiveTab('base')}
           className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
             activeTab === 'base'
-              ? 'bg-honey-400 text-slate-900'
+              ? 'bg-hive-400 text-slate-900'
               : 'text-white/70 hover:text-white hover:bg-white/10'
           }`}
         >
@@ -173,7 +173,7 @@ export function TemplateSelector({ templates = [], selectedId, onSelect, isLoadi
                 variant="hover"
                 padding="md"
                 className={`cursor-pointer transition-all h-full ${
-                  selectedId === template.template_id ? 'ring-2 ring-honey-400 bg-honey-400/10' : ''
+                  selectedId === template.template_id ? 'ring-2 ring-hive-400 bg-hive-400/10' : ''
                 } ${!BASE_TEMPLATE_IDS.includes(template.template_id) ? 'border-l-2 border-l-purple-500/50' : ''}`}
                 onClick={() => onSelect(template)}
               >
@@ -185,7 +185,7 @@ export function TemplateSelector({ templates = [], selectedId, onSelect, isLoadi
                     )}
                   </div>
                   {selectedId === template.template_id && (
-                    <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="text-honey-400 text-xl">✓</motion.span>
+                    <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="text-hive-400 text-xl">✓</motion.span>
                   )}
                 </div>
                 

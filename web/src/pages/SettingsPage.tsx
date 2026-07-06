@@ -106,14 +106,14 @@ const providerModels = {
 const phaseInfo = {
   phaseA: {
     name: 'Phase A: Pollination',
-    icon: '🌸',
+    icon: '✨',
     description: 'Initial position generation - agents form independent opinions',
     recommended: 'google',
     recommendedModel: 'gemini-2.5-flash',
   },
   phaseB: {
     name: 'Phase B: Buzz',
-    icon: '🐝',
+    icon: '🔮',
     description: 'Cross-critique - agents challenge each other',
     recommended: 'google',
     recommendedModel: 'gemini-2.5-flash',
@@ -288,7 +288,7 @@ export function SettingsPage() {
           onClick={() => setActiveTab('api-keys')}
           className={`px-4 py-2 rounded-t-lg transition-all ${
             activeTab === 'api-keys'
-              ? 'bg-honey-400/20 text-honey-400 border-b-2 border-honey-400'
+              ? 'bg-hive-400/20 text-hive-400 border-b-2 border-hive-400'
               : 'text-white/60 hover:text-white'
           }`}
         >
@@ -298,7 +298,7 @@ export function SettingsPage() {
           onClick={() => setActiveTab('phases')}
           className={`px-4 py-2 rounded-t-lg transition-all ${
             activeTab === 'phases'
-              ? 'bg-honey-400/20 text-honey-400 border-b-2 border-honey-400'
+              ? 'bg-hive-400/20 text-hive-400 border-b-2 border-hive-400'
               : 'text-white/60 hover:text-white'
           }`}
         >
@@ -317,7 +317,7 @@ export function SettingsPage() {
           <div className={`p-4 rounded-xl ${
             configuredCount >= 3 ? 'bg-green-500/20 border border-green-500/30' :
             configuredCount > 0 ? 'bg-blue-500/20 border border-blue-500/30' :
-            'bg-honey-400/20 border border-honey-400/30'
+            'bg-hive-400/20 border border-hive-400/30'
           }`}>
             <div className="flex items-center gap-3">
               <span className="text-2xl">
@@ -326,7 +326,7 @@ export function SettingsPage() {
               <div>
                 <p className={`font-medium ${
                   configuredCount >= 3 ? 'text-green-400' : 
-                  configuredCount > 0 ? 'text-blue-400' : 'text-honey-400'
+                  configuredCount > 0 ? 'text-blue-400' : 'text-hive-400'
                 }`}>
                   {configuredCount}/4 Providers Configured
                 </p>
@@ -385,7 +385,7 @@ export function SettingsPage() {
                 value={keys[provider]}
                 onChange={(e) => setKeys(prev => ({ ...prev, [provider]: e.target.value }))}
                 placeholder={configured[provider] ? 'Enter new key to update...' : 'Paste API key here...'}
-                className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:outline-none focus:border-honey-400/50 font-mono text-sm"
+                className="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white placeholder-white/30 focus:outline-none focus:border-hive-400/50 font-mono text-sm"
               />
             </GlassCard>
           ))}
@@ -415,7 +415,7 @@ export function SettingsPage() {
               <p className="text-white/70">Add at least one API key first</p>
               <button
                 onClick={() => setActiveTab('api-keys')}
-                className="mt-4 text-honey-400 hover:text-honey-300"
+                className="mt-4 text-hive-400 hover:text-hive-300"
               >
                 Go to API Keys →
               </button>
@@ -598,10 +598,10 @@ export function SettingsPage() {
                           phaseD: { provider: openaiOrRouter as any, model: openaiModel },
                         });
                       }}
-                      className="p-3 bg-honey-400/20 border border-honey-400/30 rounded-xl hover:bg-honey-400/30 transition-all text-left"
+                      className="p-3 bg-hive-400/20 border border-hive-400/30 rounded-xl hover:bg-hive-400/30 transition-all text-left"
                     >
-                      <span className="text-2xl block mb-1">🐝</span>
-                      <span className="text-sm font-medium text-honey-400">Mixed (Original)</span>
+                      <span className="text-2xl block mb-1">🔮</span>
+                      <span className="text-sm font-medium text-hive-400">Mixed (Original)</span>
                       <span className="text-xs text-white/50 block">Best of each provider</span>
                     </button>
                   )}
@@ -745,7 +745,7 @@ export function SettingsPage() {
                         });
                       }
                     }}
-                    className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:border-honey-400/50"
+                    className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:border-hive-400/50"
                     defaultValue=""
                   >
                     <option value="" className="bg-gray-900">Select a model...</option>
@@ -848,7 +848,7 @@ export function SettingsPage() {
                           <select
                             value={config.provider}
                             onChange={(e) => updatePhaseConfig(phase, 'provider', e.target.value)}
-                            className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:border-honey-400/50"
+                            className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:border-hive-400/50"
                           >
                             {availableProviders.map(p => (
                               <option key={p} value={p} className="bg-gray-900">
@@ -868,7 +868,7 @@ export function SettingsPage() {
                           <select
                             value={config.model}
                             onChange={(e) => updatePhaseConfig(phase, 'model', e.target.value)}
-                            className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:border-honey-400/50"
+                            className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:border-hive-400/50"
                             disabled={!configured[config.provider]}
                           >
                             {config.provider === 'openrouter' ? (
@@ -901,7 +901,7 @@ export function SettingsPage() {
 
                       {/* Warning if not using recommended */}
                       {configured[info.recommended as keyof ApiKeyStatus] && config.provider !== info.recommended && (
-                        <p className="mt-3 text-xs text-honey-400/80">
+                        <p className="mt-3 text-xs text-hive-400/80">
                           💡 Tip: {providerInfo[info.recommended as keyof typeof providerInfo].name} is recommended for this phase
                         </p>
                       )}

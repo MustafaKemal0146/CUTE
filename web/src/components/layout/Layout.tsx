@@ -12,7 +12,7 @@ export function Layout({ children }: LayoutProps) {
   const { sidebarOpen } = useUIStore();
 
   return (
-    <div className="min-h-screen honeycomb-pattern">
+    <div className="min-h-screen hivecomb-pattern">
       <Sidebar />
       
       <motion.div

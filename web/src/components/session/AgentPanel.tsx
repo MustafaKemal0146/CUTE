@@ -57,11 +57,11 @@ export function AgentPanel({ agentId, agentName, provider, content, isComplete, 
     >
       <GlassCard
         variant={isActive ? 'glow' : 'default'}
-        className={`transition-all duration-300 h-full ${isActive ? 'ring-2 ring-honey-400/50' : ''} ${isSelected ? 'ring-2 ring-blue-400/50 scale-[1.02]' : ''}`}
+        className={`transition-all duration-300 h-full ${isActive ? 'ring-2 ring-hive-400/50' : ''} ${isSelected ? 'ring-2 ring-blue-400/50 scale-[1.02]' : ''}`}
       >
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-honey-400/20 to-honey-600/20 flex items-center justify-center text-2xl">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-hive-400/20 to-hive-600/20 flex items-center justify-center text-2xl">
               {emoji}
             </div>
             <div>
@@ -73,7 +73,7 @@ export function AgentPanel({ agentId, agentName, provider, content, isComplete, 
           <div className="flex items-center gap-2">
             {isActive && !isComplete && (
               <motion.div
-                className="flex items-center gap-1 text-honey-400 text-sm bg-honey-400/10 px-2 py-1 rounded-full"
+                className="flex items-center gap-1 text-hive-400 text-sm bg-hive-400/10 px-2 py-1 rounded-full"
                 animate={{ opacity: [0.7, 1, 0.7] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
               >
@@ -82,7 +82,7 @@ export function AgentPanel({ agentId, agentName, provider, content, isComplete, 
                   animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 0.5, repeat: Infinity }}
                 >
-                  🐝
+                  🔮
                 </motion.span>
               </motion.div>
             )}
@@ -102,7 +102,7 @@ export function AgentPanel({ agentId, agentName, provider, content, isComplete, 
                 animate={{ rotate: [0, 10, -10, 0] }}
                 transition={{ duration: 0.5, repeat: Infinity }}
               >
-                🐝
+                🔮
               </motion.div>
               <p className="text-white/50 text-sm">{getPhaseAction(phase)}...</p>
             </div>

@@ -75,7 +75,7 @@ export function CouncilVisualization({
   return (
     <div className="relative w-full aspect-square max-w-[400px] mx-auto">
       {/* Background glow */}
-      <div className="absolute inset-0 bg-gradient-radial from-honey-400/10 via-transparent to-transparent rounded-full" />
+      <div className="absolute inset-0 bg-gradient-radial from-hive-400/10 via-transparent to-transparent rounded-full" />
       
       {/* SVG for connection lines */}
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 360 360">
@@ -164,19 +164,19 @@ export function CouncilVisualization({
 
       {/* Center phase indicator */}
       <motion.div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-gradient-to-br from-honey-400/20 to-honey-600/20 border border-honey-400/30 flex items-center justify-center"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-gradient-to-br from-hive-400/20 to-hive-600/20 border border-hive-400/30 flex items-center justify-center"
         animate={{ scale: [1, 1.05, 1] }}
         transition={{ duration: 2, repeat: Infinity }}
       >
         <div className="text-center">
           <div className="text-3xl">
-            {activePhase?.includes('POLLINATION') && '🌸'}
-            {activePhase?.includes('BUZZ') && '🐝'}
+            {activePhase?.includes('POLLINATION') && '✨'}
+            {activePhase?.includes('BUZZ') && '🔮'}
             {activePhase?.includes('GROUNDING') && '🌍'}
             {activePhase?.includes('ROYAL') && '👑'}
-            {!activePhase && '🐝'}
+            {!activePhase && '🔮'}
           </div>
-          <div className="text-[10px] text-honey-400 font-bold mt-1">
+          <div className="text-[10px] text-hive-400 font-bold mt-1">
             {activePhase?.includes('POLLINATION') && 'Thinking'}
             {activePhase?.includes('BUZZ') && 'Debating'}
             {activePhase?.includes('GROUNDING') && 'Refining'}

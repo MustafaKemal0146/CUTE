@@ -48,11 +48,11 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   handleStreamEvent: (event) => {
     const state = get();
     
-    console.log('🐝 Stream Event:', event.type, event);
+    console.log('🔮 Stream Event:', event.type, event);
     
     switch (event.type) {
       case 'phase:start':
-        console.log('🌸 Phase started:', event.phase);
+        console.log('✨ Phase started:', event.phase);
         set({ activePhase: event.phase || null });
         get().clearAgentStreams();
         break;

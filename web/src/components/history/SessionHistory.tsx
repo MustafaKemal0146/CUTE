@@ -11,7 +11,7 @@ interface SessionHistoryProps {
 
 const statusConfig: Record<SessionStatus, { color: string; label: string }> = {
   pending: { color: 'bg-gray-500/20 text-gray-400', label: 'Pending' },
-  running: { color: 'bg-honey-400/20 text-honey-400', label: 'Running' },
+  running: { color: 'bg-hive-400/20 text-hive-400', label: 'Running' },
   completed: { color: 'bg-green-500/20 text-green-400', label: 'Completed' },
   failed: { color: 'bg-red-500/20 text-red-400', label: 'Failed' },
 };
@@ -51,7 +51,7 @@ export function SessionHistory({ onSelectSession }: SessionHistoryProps) {
             onClick={() => setFilter(status)}
             className={`px-4 py-2 rounded-xl text-sm whitespace-nowrap transition-all ${
               filter === status
-                ? 'bg-honey-400/20 text-honey-400 border border-honey-400/30'
+                ? 'bg-hive-400/20 text-hive-400 border border-hive-400/30'
                 : 'bg-white/5 text-white/70 hover:bg-white/10'
             }`}
           >
@@ -73,7 +73,7 @@ export function SessionHistory({ onSelectSession }: SessionHistoryProps) {
         </div>
       ) : filteredSessions.length === 0 ? (
         <GlassCard className="text-center py-12">
-          <span className="text-4xl mb-4 block">🐝</span>
+          <span className="text-4xl mb-4 block">🔮</span>
           <p className="text-white/70">No sessions found</p>
           <p className="text-sm text-white/50 mt-1">Start a new council session to see it here</p>
         </GlassCard>

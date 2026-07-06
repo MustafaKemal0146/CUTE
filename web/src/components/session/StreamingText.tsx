@@ -24,14 +24,14 @@ export function StreamingText({ content, isComplete, className = '' }: Streaming
     return lines.map((line, i) => {
       if (line.startsWith('### ')) {
         return (
-          <h4 key={i} className="text-honey-400 font-semibold mt-3 mb-1 text-sm">
+          <h4 key={i} className="text-hive-400 font-semibold mt-3 mb-1 text-sm">
             {line.replace('### ', '')}
           </h4>
         );
       }
       if (line.startsWith('## ')) {
         return (
-          <h3 key={i} className="text-honey-400 font-bold mt-4 mb-2">
+          <h3 key={i} className="text-hive-400 font-bold mt-4 mb-2">
             {line.replace('## ', '')}
           </h3>
         );
@@ -77,7 +77,7 @@ export function StreamingText({ content, isComplete, className = '' }: Streaming
         {formatContent(content)}
         {!isComplete && (
           <motion.span
-            className="inline-block w-2 h-4 bg-honey-400 ml-1 align-middle"
+            className="inline-block w-2 h-4 bg-hive-400 ml-1 align-middle"
             animate={{ opacity: [1, 0] }}
             transition={{ duration: 0.5, repeat: Infinity }}
           />

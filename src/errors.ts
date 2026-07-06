@@ -161,6 +161,7 @@ export class TimeoutRecoveryStrategy implements RecoveryStrategy {
 
   async recover(error: Error): Promise<void> {
     console.log(`Timeout occurred, will retry with extended timeout`);
+    await new Promise(resolve => setTimeout(resolve, 5000));
   }
 }
 

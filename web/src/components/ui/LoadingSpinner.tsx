@@ -13,7 +13,7 @@ const sizeClasses = {
   lg: 'w-12 h-12',
 };
 
-export function LoadingSpinner({ size = 'md', color = 'honey-400', label }: LoadingSpinnerProps) {
+export function LoadingSpinner({ size = 'md', color = 'hive-400', label }: LoadingSpinnerProps) {
   return (
     <div className="flex flex-col items-center gap-3">
       <motion.div
@@ -50,11 +50,11 @@ export function BeeLoader({ label }: { label?: string }) {
           ease: 'easeInOut',
         }}
       >
-        🐝
+        🔮
       </motion.div>
       {label && (
         <motion.span
-          className="text-sm text-honey-300"
+          className="text-sm text-hive-300"
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >

@@ -95,7 +95,7 @@ export function VerdictDisplay({ verdict, phaseHistory }: VerdictDisplayProps) {
       >
         <GlassCard className="relative overflow-hidden">
           {/* Background decoration */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-honey-400/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-hive-400/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
           
           <div className="relative">
             <div className="flex items-center gap-2 mb-6">
@@ -146,7 +146,7 @@ export function VerdictDisplay({ verdict, phaseHistory }: VerdictDisplayProps) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                   activeTab === tab.id
-                    ? 'bg-honey-400/20 text-honey-400 border border-honey-400/30'
+                    ? 'bg-hive-400/20 text-hive-400 border border-hive-400/30'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -179,7 +179,7 @@ export function VerdictDisplay({ verdict, phaseHistory }: VerdictDisplayProps) {
                   {/* Quick Stats */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
                     <div className="p-4 bg-white/5 rounded-xl text-center">
-                      <div className="text-2xl font-bold text-honey-400">{verdict.confidence_score}%</div>
+                      <div className="text-2xl font-bold text-hive-400">{verdict.confidence_score}%</div>
                       <div className="text-xs text-white/50">Confidence Score</div>
                     </div>
                     <div className="p-4 bg-white/5 rounded-xl text-center">
@@ -218,7 +218,7 @@ export function VerdictDisplay({ verdict, phaseHistory }: VerdictDisplayProps) {
                           
                           {/* Initial Position */}
                           <div className="mb-3">
-                            <div className="text-xs text-honey-400 mb-1">🌸 Initial Position</div>
+                            <div className="text-xs text-hive-400 mb-1">✨ Initial Position</div>
                             <p className="text-sm text-white/70 line-clamp-4">{opinion.initial.substring(0, 500)}...</p>
                           </div>
                           
@@ -577,11 +577,11 @@ export function VerdictDisplay({ verdict, phaseHistory }: VerdictDisplayProps) {
                   </div>
 
                   {/* Action Summary Footer */}
-                  <div className="mt-6 p-4 bg-honey-400/10 rounded-xl border border-honey-400/20">
+                  <div className="mt-6 p-4 bg-hive-400/10 rounded-xl border border-hive-400/20">
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">📋</span>
                       <div>
-                        <h4 className="text-honey-400 font-medium">Action Summary</h4>
+                        <h4 className="text-hive-400 font-medium">Action Summary</h4>
                         <p className="text-sm text-white/60 mt-1">
                           Total {verdict.action_items.length} action items identified. 
                           {verdict.action_items.filter(i => i.priority === 'critical' || i.priority === 'high').length > 0 && (

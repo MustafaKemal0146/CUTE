@@ -33,8 +33,8 @@ function getPhaseDisplayName(phase: SwarmPhase | null): string {
 function getPhaseEmoji(phase: SwarmPhase | null): string {
   if (!phase) return '';
   const mapping: Record<string, string> = {
-    'PHASE_A_POLLINATION': '🌸',
-    'PHASE_B_BUZZ': '🐝',
+    'PHASE_A_POLLINATION': '✨',
+    'PHASE_B_BUZZ': '🔮',
     'PHASE_C_GROUNDING': '🌍',
     'PHASE_D_ROYAL_JELLY': '👑',
   };
@@ -264,7 +264,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
             <span className={`px-3 py-1 rounded-full text-sm ${
               isComplete ? 'bg-green-500/20 text-green-400' :
               isFailed ? 'bg-red-500/20 text-red-400' :
-              'bg-honey-400/20 text-honey-400'
+              'bg-hive-400/20 text-hive-400'
             }`}>
               {currentSession.status}
             </span>
@@ -288,7 +288,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
       {!isComplete && !isFailed && currentSession.status === 'running' && (
         <GlassCard className="overflow-hidden">
           <div className="flex items-center gap-2 mb-4">
-            <span className="text-xl">🐝</span>
+            <span className="text-xl">🔮</span>
             <h3 className="text-lg font-semibold text-white">AI Council</h3>
             
             {/* 3D/2D Toggle */}
@@ -297,7 +297,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
                 onClick={() => setUse3DVisualization(false)}
                 className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
                   !use3DVisualization 
-                    ? 'bg-honey-400 text-black' 
+                    ? 'bg-hive-400 text-black'
                     : 'bg-white/10 text-white/60 hover:bg-white/20'
                 }`}
               >
@@ -307,7 +307,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
                 onClick={() => setUse3DVisualization(true)}
                 className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
                   use3DVisualization 
-                    ? 'bg-honey-400 text-black' 
+                    ? 'bg-hive-400 text-black'
                     : 'bg-white/10 text-white/60 hover:bg-white/20'
                 }`}
               >
@@ -316,7 +316,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
             </div>
             
             {activePhase && (
-              <span className="ml-auto text-sm text-honey-400 bg-honey-400/10 px-3 py-1 rounded-full">
+              <span className="ml-auto text-sm text-hive-400 bg-hive-400/10 px-3 py-1 rounded-full">
                 {getPhaseEmoji(activePhase)} {getPhaseDisplayName(activePhase)}
               </span>
             )}
@@ -357,11 +357,11 @@ export function SessionView({ sessionId }: SessionViewProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
           >
-            <GlassCard className="mb-4 border-honey-400/30">
+            <GlassCard className="mb-4 border-hive-400/30">
               <div className="flex items-center gap-3 mb-2">
                 <span className="text-3xl">{getPhaseEmoji(activePhase)}</span>
                 <div>
-                  <h3 className="text-lg font-semibold text-honey-400">
+                  <h3 className="text-lg font-semibold text-hive-400">
                     {getPhaseDisplayName(activePhase)}
                   </h3>
                   <p className="text-sm text-white/50">{getPhaseDescription(activePhase)}</p>
@@ -392,7 +392,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
                   animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 0.5, repeat: Infinity }}
                 >
-                  🐝
+                  🔮
                 </motion.div>
                 <p className="text-white/70">Agents are thinking...</p>
                 <p className="text-white/50 text-sm mt-2">Waiting for responses from AI council</p>
@@ -409,7 +409,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
           animate={{ opacity: 1, scale: 1 }}
           className="fixed bottom-8 right-8 z-50"
         >
-          <GlassCard className="border-honey-400/50 bg-black/80">
+          <GlassCard className="border-hive-400/50 bg-black/80">
             <div className="flex items-center gap-4 px-4 py-3">
               <motion.div
                 className="text-3xl"
@@ -420,7 +420,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
               </motion.div>
               <div>
                 <p className="text-sm text-white/70">Sonraki faz için bekleniyor</p>
-                <p className="text-2xl font-bold text-honey-400">{countdown}s</p>
+                <p className="text-2xl font-bold text-hive-400">{countdown}s</p>
               </div>
               <div className="w-16 h-16 relative">
                 <svg className="w-full h-full transform -rotate-90">
@@ -475,7 +475,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {Array.from(phaseAgents.values()).map((agent) => (
                       <div key={agent.agent_id} className="p-3 bg-white/5 rounded-lg">
-                        <div className="text-sm font-medium text-honey-400 mb-1">{agent.agent_name}</div>
+                        <div className="text-sm font-medium text-hive-400 mb-1">{agent.agent_name}</div>
                         <p className="text-xs text-white/60 line-clamp-3">{agent.content.substring(0, 200)}...</p>
                       </div>
                     ))}
@@ -495,7 +495,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
             animate={{ rotate: [0, 10, -10, 0] }}
             transition={{ duration: 0.5, repeat: Infinity }}
           >
-            🐝
+            🔮
           </motion.div>
           <p className="text-white/70">Council session starting...</p>
           <p className="text-white/50 text-sm mt-2">Initializing AI agents</p>
@@ -508,9 +508,9 @@ export function SessionView({ sessionId }: SessionViewProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <GlassCard className="border-honey-400/30 overflow-hidden">
+          <GlassCard className="border-hive-400/30 overflow-hidden">
             {/* Animated background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-honey-400/5 via-purple-500/5 to-blue-500/5" />
+            <div className="absolute inset-0 bg-gradient-to-br from-hive-400/5 via-purple-500/5 to-blue-500/5" />
             
             <div className="relative text-center py-12">
               {/* Animated icons */}
@@ -533,7 +533,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
                   }}
                   transition={{ duration: 1.5, repeat: Infinity }}
                 >
-                  🐝
+                  🔮
                 </motion.span>
                 <motion.span
                   className="text-4xl"
@@ -549,7 +549,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
 
               {/* Main title */}
               <motion.h3
-                className="text-2xl font-bold text-honey-400 mb-2"
+                className="text-2xl font-bold text-hive-400 mb-2"
                 animate={{ opacity: [0.7, 1, 0.7] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
@@ -628,7 +628,7 @@ export function SessionView({ sessionId }: SessionViewProps) {
               <div className="max-w-xs mx-auto">
                 <div className="h-2 bg-white/10 rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-gradient-to-r from-honey-400 via-purple-500 to-honey-400"
+                    className="h-full bg-gradient-to-r from-hive-400 via-purple-500 to-hive-400"
                     initial={{ x: '-100%' }}
                     animate={{ x: '100%' }}
                     transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}

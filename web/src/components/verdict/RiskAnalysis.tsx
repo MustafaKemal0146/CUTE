@@ -79,14 +79,14 @@ export function RiskAnalysis({ analysis }: RiskAnalysisProps) {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm whitespace-nowrap transition-all ${
               activeTab === tab.id
-                ? 'bg-honey-400/20 text-honey-400 border border-honey-400/30'
+                ? 'bg-hive-400/20 text-hive-400 border border-hive-400/30'
                 : 'bg-white/5 text-white/70 hover:bg-white/10'
             }`}
           >
             <span>{tab.icon}</span>
             <span>{tab.label}</span>
             <span className={`px-2 py-0.5 rounded-full text-xs ${
-              activeTab === tab.id ? 'bg-honey-400/30' : 'bg-white/10'
+              activeTab === tab.id ? 'bg-hive-400/30' : 'bg-white/10'
             }`}>
               {tab.count}
             </span>
